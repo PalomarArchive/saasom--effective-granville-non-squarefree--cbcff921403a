@@ -26,6 +26,23 @@ The [specification](NonSquarefreeChallenge.lean) and [proofs](NonSquarefreeSolut
 
 All logs are natural. The radical is the product of the distinct prime divisors of the absolute value. Lean's empty product gives 1 at both 0 and 1. Only the nonnegativity lemma allows the zero value. Here $h(S)=1+\log\sum_i|s_i|$ and $R$ is the explicit, noncomputable `granvilleCutoff` in the specification. The liminf uses eventual bounds above arbitrary real height thresholds, so points at height zero do not affect it.
 
+## Effective abc from the squarefree bound
+
+For positive integers $x+y=z$ with $\gcd(x,y)=1$, take $F(X,Y)=XY(X-Y)$ and the coprime pair $(x,z)$. Then $F(x,z)=-xyz$, so $H=\log z$ and $N=\log\operatorname{rad}(xyz)$. The pinned squarefree theorem [`EffectiveGranville.effective_granville_additive`](https://github.com/saasom/effective-granville-ridout-roth/blob/c9639a711c8d4546fa6b61c793086f47a74edbe7/Solution.lean#L23-L31) already applies at every height. The affine polynomial $F(X,1)=X^2-X$ is primitive and separable, with coefficient height $1+\log 2$. Homogenizing to degree three adds the simple factor $Y$. For any $\delta>0$, set $\varepsilon=\delta/(1+\delta)$ and $m=\lceil 1/\varepsilon\rceil$. The estimate gives
+
+$$
+(1-\varepsilon)\log z < \log\operatorname{rad}(xyz)+3(1+\log 2)R(3,m).
+$$
+
+Multiplying by $1+\delta$ and exponentiating yields effective abc with an explicit constant,
+
+$$
+z < K_\delta\operatorname{rad}(xyz)^{1+\delta},
+\qquad K_\delta=\exp\!\big(3(1+\delta)(1+\log 2)R(3,m)\big).
+$$
+
+The [companion Lean proof](https://github.com/saasom/effective-abc-via-granville/blob/3f6735b113c8607edf393e0f58c1f436029c5121/ABCSolution.lean#L74-L110) uses $(z,x)$ and states the conclusion with $\le$.
+
 ## How the proof works
 
 [Integral transfer](NonSquarefree/Basic.lean) uses Gauss's lemma and scaling of polynomial roots to obtain $S(a,q)\mid F(a,q)$ even at $q=0$. Conversely $F(a,q)$ divides the content times a power of $S(a,q)$. In particular, the nonzero loci agree and the radical increases by at most a factor of the absolute content. The lower estimate now follows from the [pinned squarefree theorem](https://github.com/saasom/effective-granville-ridout-roth/tree/c9639a711c8d4546fa6b61c793086f47a74edbe7) with the height and degree of $S$.
@@ -63,6 +80,10 @@ Only the challenge has placeholders. The [comparison](NonSquarefreeCompare.lean)
 
 ## Background and attribution
 
-[Granville (1998)](https://doi.org/10.1155/S1073792898000592) provides context for radicals and polynomial values. [Roth (1955)](https://doi.org/10.1112/S0025579300000644) gives the classical approximation background. The new question addressed here is sharpness across all support types when arbitrary repeated factors and content are allowed. Historical priority is unknown.
+[Granville (1998)](https://doi.org/10.1155/S1073792898000592) provides context for radicals and polynomial values. [Roth (1955)](https://doi.org/10.1112/S0025579300000644) gives the classical approximation background.
 
-The squarefree proof dependency uses OpenAI's integer probe obstruction and Witt-ring methods. [Metadata](formalization.yaml) identifies the pinned sources, including [V] and [W], and records AI assistance. The challenge definitions and the comparison and audit utilities adapt the Apache-2.0 GranvilleRidout files to the new namespace, support predicate, four endpoints and independent upper-bound check.
+[Theorem A of OpenAI’s *The abc conjecture*](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L128-L137) gives effective abc with a different explicit bound. [Theorem B](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L183-L197) treats moving squarefree forms over number fields. The pinned squarefree development gives an explicit error over $\mathbb Q$. Its proof uses Witt-ring methods and the integer probe obstruction from `openai/math` at `0a7d702ba7`, without invoking OpenAI’s [specialized Lean abc inequality](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L55-L60).
+
+Here we transfer the squarefree lower bound to arbitrary multiplicities and nonzero content with the same cutoff for the reduced projective support. Separately, `non_squarefree_granville_sharp_upper` constructs pairs of unbounded height with no proof dependencies on OAI, EffectiveGranville or EffectiveRoth. Combining the two directions, using nonnegativity for $r\le 2$, gives the exact $\liminf N/H=\max(0,r-2)$.
+
+The challenge definitions and the comparison and audit utilities adapt the Apache-2.0 GranvilleRidout files to the new namespace, support predicate, four endpoints and independent upper-bound check. [Metadata](formalization.yaml) records the sources and assistance from Gemini Neon and GPT-6.3 Astra under Sigurd Høystad’s direction.

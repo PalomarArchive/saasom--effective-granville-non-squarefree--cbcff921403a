@@ -1,5 +1,5 @@
 version: "v0.4"
-result_origin: original
+result_origin: source-based
 
 project:
   name: "Sharp Granville bounds for binary forms with repeated factors"
@@ -11,24 +11,29 @@ project:
     N = log rad |F(a,q)|, where each prime counts once. For r ≥ 3 and
     0 < ε ≤ 1 we prove (r − 2 − ε)H < N + r h(S) R(r,⌈1/ε⌉), where
     h(S) = 1 + log of the sum of absolute coefficients and R is the explicit
-    granvilleCutoff in NonSquarefreeChallenge.lean. We also prove N ≥ 0.
-    Conversely, for every fixed form, every ε > 0 and every real M there
-    is such a pair with H > M and N < (max(0,r − 2) + ε)H. This upper
-    construction needs no Granville or approximation inequality. Combining
-    the bounds gives liminf N/H = max(0,r − 2) as H tends to infinity.
-    The result allows arbitrary nonzero content and all multiplicities.
+    granvilleCutoff in NonSquarefreeChallenge.lean. We transfer the earlier
+    squarefree bound for S to F with the same cutoff, allowing arbitrary
+    multiplicities and nonzero content. We also prove N ≥ 0.
+    Separately, for every fixed form, every ε > 0 and every real M we
+    construct such a pair with H > M and N < (max(0,r − 2) + ε)H.
+    This sharpness proof uses no OAI, EffectiveGranville or EffectiveRoth
+    modules. Combining the bounds gives the exact liminf N/H = max(0,r − 2)
+    as H tends to infinity, using nonnegativity for r ≤ 2.
   authors: ["Sigurd Høystad"]
   responsible_maintainers: ["Sigurd Høystad"]
   license: "Apache-2.0"
 
 sources:
-  - title: "Sharp Granville bounds for binary forms with repeated factors"
-    type: original-proof
-    relationship: other
+  - title: "Effective Granville, Ridout, and Roth inequalities via whole-value scalar Bézout clearing"
+    authors: ["Sigurd Høystad"]
+    type: formalization
+    relationship: adapts
+    id: "https://github.com/saasom/effective-granville-ridout-roth/tree/c9639a711c8d4546fa6b61c793086f47a74edbe7"
+    location: "Solution.lean, EffectiveGranville.effective_granville_additive"
     note: >-
-      The contribution combines the effective transfer to reduced support with
-      an unconditional construction of sharp sequences and an exact liminf.
-      Historical priority has not been established.
+      We apply the squarefree inequality to the reduced projective support S.
+      Since S(a,q) divides F(a,q), the lower bound transfers unchanged.
+      The cubic XY(X − Y) already gives effective abc in the squarefree case.
   - title: "Vojta's conjecture and strong Bombieri–Lang"
     authors: ["OpenAI"]
     type: paper
