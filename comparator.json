@@ -1,0 +1,15 @@
+{
+  "challenge_module": "NonSquarefreeChallenge",
+  "solution_module": "NonSquarefreeSolution",
+  "theorem_names": [
+    "EffectiveNonSquarefreeGranville.effective_non_squarefree_granville_lower",
+    "EffectiveNonSquarefreeGranville.granville_zero_lower",
+    "EffectiveNonSquarefreeGranville.non_squarefree_granville_sharp_upper",
+    "EffectiveNonSquarefreeGranville.exact_liminf_support_exponent"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

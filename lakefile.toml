@@ -1,0 +1,35 @@
+name = "SharpGranville"
+version = "1.0.0"
+defaultTargets = ["NonSquarefreeSolution", "NonSquarefreeAudit"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "GranvilleRidout"
+git = "https://github.com/saasom/effective-granville-ridout-roth.git"
+rev = "c9639a711c8d4546fa6b61c793086f47a74edbe7"
+
+[[lean_lib]]
+name = "NonSquarefree"
+globs = ["NonSquarefree.+"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "NonSquarefreeSolution"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "NonSquarefreeChallenge"
+
+[[lean_lib]]
+name = "NonSquarefreeCompare"
+
+[[lean_lib]]
+name = "NonSquarefreeAudit"
+leanOptions = { warningAsError = true }

@@ -1,0 +1,116 @@
+version: "v0.4"
+result_origin: original
+
+project:
+  name: "Sharp Granville bounds for binary forms with repeated factors"
+  description: >-
+    For a nonzero integral binary form F of degree D, let S be its primitive
+    reduced support of degree r, retaining each distinct factor once, including
+    Y if present. We take F and S as inputs and check the support relation over ℚ.
+    For coprime integers a,q with F(a,q) ≠ 0 put H = log max(|a|,|q|) and
+    N = log rad |F(a,q)|, where each prime counts once. For r ≥ 3 and
+    0 < ε ≤ 1 we prove (r − 2 − ε)H < N + r h(S) R(r,⌈1/ε⌉), where
+    h(S) = 1 + log of the sum of absolute coefficients and R is the explicit
+    granvilleCutoff in NonSquarefreeChallenge.lean. We also prove N ≥ 0.
+    Conversely, for every fixed form, every ε > 0 and every real M there
+    is such a pair with H > M and N < (max(0,r − 2) + ε)H. This upper
+    construction needs no Granville or approximation inequality. Combining
+    the bounds gives liminf N/H = max(0,r − 2) as H tends to infinity.
+    The result allows arbitrary nonzero content and all multiplicities.
+  authors: ["Sigurd Høystad"]
+  responsible_maintainers: ["Sigurd Høystad"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Sharp Granville bounds for binary forms with repeated factors"
+    type: original-proof
+    relationship: other
+    note: >-
+      The contribution combines the effective transfer to reduced support with
+      an unconditional construction of sharp sequences and an exact liminf.
+      Historical priority has not been established.
+  - title: "Vojta's conjecture and strong Bombieri–Lang"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: other
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf"
+    location: "11 December 2026"
+    note: >-
+      [V] provides the integer probe obstruction (Theorem 3.1). Its Lean
+      formalization enters through the imported squarefree lower bound.
+  - title: "The abc conjecture"
+    authors: ["OpenAI"]
+    type: paper
+    relationship: other
+    id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+    location: "11 December 2026"
+    note: >-
+      [W] supplies Witt-ring and counting methods used by the squarefree
+      dependency. Theorem B gives a comparison for moving binary forms.
+  - title: "ABC allows us to count squarefrees"
+    authors: ["Andrew Granville"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1155/S1073792898000592"
+    location: "International Mathematics Research Notices, Vol. 1998, Issue 19 (1998), pp. 991–1009"
+  - title: "Rational approximations to algebraic numbers"
+    authors: ["Klaus Friedrich Roth"]
+    type: paper
+    relationship: background
+    id: "https://doi.org/10.1112/S0025579300000644"
+    location: "Mathematika, Vol. 2, Issue 1 (1955), pp. 1–20"
+
+related_formalizations:
+  - id: "https://github.com/saasom/effective-granville-ridout-roth/tree/c9639a711c8d4546fa6b61c793086f47a74edbe7"
+    relationship: builds-on
+    note: >-
+      GranvilleRidout supplies Descent.strong and Descent.granville_additive.
+      The support transfer uses these only for the lower bound. The sharpness
+      proof has no dependency on their proofs.
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N32", "11J25", "11D75"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini Neon", "GPT-6.3 Astra"]
+      framework: "ChatGPT and OpenAI Codex"
+      tool_setup: "Lean 4.35.0, Mathlib, Lake Comparator, Lean kernel and con-ron"
+  notes: >-
+    Under Sigurd Høystad's direction, Gemini Neon and GPT-6.3 Astra (via ChatGPT and OpenAI Codex)
+    contributed to mathematical exploration, Lean proof development, documentation
+    and local preflight verification.
+
+status:
+  scope: >-
+    Four theorems with a supplied reduced support. The limit statement uses
+    the least upper bound of all eventual lower bounds on the ratio.
+    Only the isolated challenge contains placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "EffectiveNonSquarefreeGranville.effective_non_squarefree_granville_lower"
+      file: "NonSquarefreeSolution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "EffectiveNonSquarefreeGranville.granville_zero_lower"
+      file: "NonSquarefreeSolution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "EffectiveNonSquarefreeGranville.non_squarefree_granville_sharp_upper"
+      file: "NonSquarefreeSolution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+    - declaration: "EffectiveNonSquarefreeGranville.exact_liminf_support_exponent"
+      file: "NonSquarefreeSolution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Local agent review of the statements, proofs and source relationships.
+    No peer review or comprehensive literature search is claimed.
